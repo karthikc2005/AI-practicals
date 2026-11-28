@@ -1,3 +1,4 @@
+
 def inference(p, q):
     facts = []
 
