@@ -1,3 +1,4 @@
+
 def diagnose(symptoms):
     rules = {
         "Fever": "You may have a viral infection.",
