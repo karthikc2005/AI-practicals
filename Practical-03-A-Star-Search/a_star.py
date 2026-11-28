@@ -46,3 +46,4 @@ def solve(start, choice):
                     heapq.heappush(queue, (g+1+heuristic(new, choice), g+1, new, path))
 
     return None
+    
