@@ -1,3 +1,4 @@
+
 def plan(start, goal):
     locations = {
         "A": ["B", "C"],
