@@ -1,3 +1,4 @@
+
 from itertools import product
 
 def calculate(evidence):
