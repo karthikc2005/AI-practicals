@@ -1,3 +1,4 @@
+
 def solve(n):
     board = [-1] * n
     solutions = []
