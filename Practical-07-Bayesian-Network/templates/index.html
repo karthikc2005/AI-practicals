@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bayesian Network</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        select, button {
+            padding: 12px;
+            margin: 15px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Bayesian Network</h1>
+        <p>Rain Prediction using Probabilistic Inference</p>
+
+        <form method="POST">
+            <label>Is the grass wet?</label>
+            <br>
+            <select name="wet">
+                <option value="yes" {% if evidence == 'yes' %}selected{% endif %}>Yes</option>
+                <option value="no" {% if evidence == 'no' %}selected{% endif %}>No</option>
+            </select>
+            <br>
+            <button type="submit">Calculate Probability</button>
+        </form>
+
+        {% if result is not none %}
+            <h2>Rain Probability: {{ result }}%</h2>
+            <p>Based on the Bayesian Network inference.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

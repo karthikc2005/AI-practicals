@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>N Queens Problem</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            width: 550px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .board {
+            display: inline-block;
+            margin: 20px auto;
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .cell {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            background: #dbeafe;
+            border: 1px solid white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>N-Queens Problem</h1>
+    <p>CSP using Backtracking Algorithm</p>
+
+    <form method="POST">
+        <label>Enter number of Queens:</label>
+
+        <input type="number" name="n"
+               min="1" max="10" value="{{ n }}" required>
+
+        <button type="submit">Find Solutions</button>
+    </form>
+
+    {% if solutions %}
+
+        <h2>Total Solutions: {{ solutions|length }}</h2>
+
+        {% for solution in solutions %}
+
+            <h3>Solution {{ loop.index }}</h3>
+
+            <div class="board">
+
+                {% for row in range(n) %}
+
+                    <div class="row">
+
+                        {% for col in range(n) %}
+
+                            <div class="cell">
+                                {% if solution[row] == col %}
+                                    ♛
+                                {% endif %}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+    {% elif request.method == "POST" %}
+
+        <h3>No solutions found!</h3>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

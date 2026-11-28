@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expert System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        label {
+            display: block;
+            margin: 15px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        h3 { color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Medical Expert System</h1>
+        <p>Select your symptoms:</p>
+
+        <form method="POST">
+            <label><input type="checkbox" name="symptoms" value="Fever"> Fever</label>
+            <label><input type="checkbox" name="symptoms" value="Cough"> Cough</label>
+            <label><input type="checkbox" name="symptoms" value="Headache"> Headache</label>
+            <label><input type="checkbox" name="symptoms" value="Cold"> Cold</label>
+
+            <button type="submit">Get Advice</button>
+        </form>
+
+        {% if result %}
+            <h3>Expert Advice</h3>
+            <p>{{ result }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

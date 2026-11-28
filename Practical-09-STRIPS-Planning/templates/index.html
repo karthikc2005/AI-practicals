@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STRIPS Planning</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        select, button {
+            padding: 12px;
+            margin: 12px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            background: #dbeafe;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Robot Navigation</h1>
+    <h3>STRIPS / Goal-Stack Planning</h3>
+
+    <form method="POST">
+        <p>Start Location</p>
+        <select name="start">
+            {% for point in "ABCDEFGH" %}
+                <option value="{{ point }}" {% if start == point %}selected{% endif %}>{{ point }}</option>
+            {% endfor %}
+        </select>
+
+        <p>Goal Location</p>
+        <select name="goal">
+            {% for point in "ABCDEFGH" %}
+                <option value="{{ point }}" {% if goal == point %}selected{% endif %}>{{ point }}</option>
+            {% endfor %}
+        </select>
+
+        <br>
+        <button type="submit">Find Plan</button>
+    </form>
+
+    {% if path %}
+        <div class="result">
+            <h3>Plan Found!</h3>
+            <p>Path: {{ path|join(' → ') }}</p>
+            <p>Total Steps: {{ path|length - 1 }}</p>
+        </div>
+    {% elif request.method == "POST" %}
+        <h3>No Path Found!</h3>
+    {% endif %}
+</div>
+</body>
+</html>

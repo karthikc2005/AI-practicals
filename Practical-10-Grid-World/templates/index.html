@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grid World AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        table {
+            margin: 25px auto;
+            border-collapse: collapse;
+        }
+        td {
+            width: 90px;
+            height: 70px;
+            border: 2px solid white;
+            background: #dbeafe;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .goal {
+            background: #86efac;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Grid World</h1>
+    <h3>Value Iteration Algorithm</h3>
+
+    <table>
+        {% for row in values %}
+        <tr>
+            {% for value in row %}
+            <td {% if loop.index0 == 2 and loop.index == 3 %}class="goal"{% endif %}>
+                {{ "%.2f"|format(value) }}
+                {% if loop.index0 == 2 and loop.index == 3 %}🏁{% endif %}
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Green cell represents the goal state.</p>
+    <p>Discount Factor: 0.9</p>
+</div>
+</body>
+</html>

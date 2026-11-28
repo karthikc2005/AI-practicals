@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A* 8 Puzzle Solver</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            text-align: center;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 55px);
+            justify-content: center;
+            gap: 5px;
+            margin: 15px;
+        }
+        .cell {
+            background: #dbeafe;
+            padding: 15px;
+            font-size: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>A* 8 Puzzle Solver</h1>
+    <p>Enter numbers from 0 to 8. Use 0 for the blank space.</p>
+
+    <form method="POST">
+        <input type="text" name="puzzle"
+        value="1 2 3 4 0 6 7 5 8" required>
+
+        <br>
+
+        <select name="heuristic">
+            <option value="manhattan">Manhattan Distance</option>
+            <option value="misplaced">Misplaced Tiles</option>
+        </select>
+
+        <br>
+        <button type="submit">Solve Puzzle</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if path %}
+        <h2>Solution Found!</h2>
+        <p>Total Moves: {{ path|length - 1 }}</p>
+
+        {% for state in path %}
+            <h3>Step {{ loop.index0 }}</h3>
+            <div class="board">
+                {% for n in state %}
+                    <div class="cell">{{ n if n != 0 else '' }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+</body>
+</html>

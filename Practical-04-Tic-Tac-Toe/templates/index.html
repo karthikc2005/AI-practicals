@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eef2ff;
+            padding: 30px;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 8px;
+            justify-content: center;
+        }
+        button {
+            width: 80px;
+            height: 80px;
+            font-size: 30px;
+            background: white;
+            border: 2px solid #2563eb;
+            cursor: pointer;
+        }
+        button:disabled { cursor: not-allowed; }
+        .new {
+            width: auto;
+            height: auto;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tic Tac Toe - Minimax AI</h1>
+    <h3>You: X | Computer: O</h3>
+
+    <form method="POST">
+        <div class="board">
+            {% for cell in board %}
+                <input type="hidden" name="board" value="{{ cell }}">
+                <button type="submit" name="move" value="{{ loop.index0 }}"
+                    {% if cell != ' ' or result %}disabled{% endif %}>
+                    {{ cell }}
+                </button>
+            {% endfor %}
+        </div>
+    </form>
+
+    <h2>{{ result }}</h2>
+    <a href="/"><button class="new">New Game</button></a>
+</body>
+</html>

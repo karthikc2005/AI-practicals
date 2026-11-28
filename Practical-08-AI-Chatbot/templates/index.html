@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input {
+            padding: 12px;
+            width: 65%;
+        }
+        button {
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            background: #dbeafe;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>AI Chatbot</h1>
+        <p>Chat with our simple AI assistant</p>
+
+        <form method="POST">
+            <input type="text" name="message"
+                   placeholder="Enter your message" required>
+            <button type="submit">Send</button>
+        </form>
+
+        {% if response %}
+            <div class="result">
+                <p><b>You:</b> {{ user_message }}</p>
+                <p><b>Bot:</b> {{ response }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

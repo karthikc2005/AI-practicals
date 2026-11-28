@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Classification</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 8px;
+            width: 80%;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>ML Classification</h1>
+    <h3>Iris Flower Prediction</h3>
+
+    <form method="POST">
+        <input type="number" step="any" name="a"
+               placeholder="Sepal Length" value="5.1" required>
+
+        <input type="number" step="any" name="b"
+               placeholder="Sepal Width" value="3.5" required>
+
+        <input type="number" step="any" name="c"
+               placeholder="Petal Length" value="1.4" required>
+
+        <input type="number" step="any" name="d"
+               placeholder="Petal Width" value="0.2" required>
+
+        <select name="model">
+            <option>KNN</option>
+            <option>Decision Tree</option>
+            <option>Naive Bayes</option>
+            <option>Perceptron</option>
+        </select>
+
+        <button type="submit">Predict Flower</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Flower: {{ prediction }}</h2>
+
+        <h3>Model Accuracy Comparison</h3>
+        {% for name, accuracy in results.items() %}
+            <p>{{ name }}: {{ accuracy }}%</p>
+        {% endfor %}
+    {% endif %}
+</div>
+</body>
+</html>
